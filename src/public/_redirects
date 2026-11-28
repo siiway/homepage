@@ -24,6 +24,11 @@
 /zh_cn/* /zh/:splat 301
 /en_us/* /en/:splat 301
 
+# 成员页面更名 / Member Page Renames
+/zh/members/XFJ /zh/members/SakuraSnow 301
+/zh/members/XFJ/ /zh/members/SakuraSnow 301
+/zh/members/XFJ/* /zh/members/SakuraSnow/:splat 301
+
 # 杂项 / Misc
 /stopcode /misc/stopcode
 /stopcode.zh /zh/misc/stopcode
