@@ -58,4 +58,4 @@ GitHub: [XFJ-YYQF](https://github.com/XFJ-YYQF)
 
 BiliBili: [夜桜侵雪](https://space.bilibili.com/518725775)
 
-Email: [Email Protected](https://wss.moe/m64/eHVuZmVuZ2p1bjY2NkBzaWl3YXkub3Jn)
+Email: [Email Protected](https://wss.moe/m64/c2FrdXJhc25vd0BzaWl3YXkub3Jn)
