@@ -1,4 +1,4 @@
-![MIKU!](./XFJ/head_image.jpeg)
+![MIKU!](./SakuraSnow/head_image.jpeg)
 
 <p align="center">
 「初始之音 响彻未来」
@@ -25,7 +25,7 @@ ps.我实在想不到我有什么个人介绍（哭
 
 我也贴个画的画？？（喵喵喵
 
-![draw!](./XFJ/draw.jpg)
+![draw!](./SakuraSnow/draw.jpg)
 
 <p align="center">
 其实是UP主 @栩生难 的草稿啦（不过我稍微改了改？
