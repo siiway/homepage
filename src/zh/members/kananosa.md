@@ -1,5 +1,6 @@
 # Kananosa
 
+[我的个人网页](https://kananosa.com)
 Kananosa 在 Siiway ! 你好👋
 
 ## 爱好
