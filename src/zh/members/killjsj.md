@@ -8,7 +8,7 @@
 ~~不喜欢在现实社交~~
 
 ## Projects
-~~没写过什么有用的~~<font size=1>(写出来的项目就我一个人用)</font>
+~~没写过什么有用的~~<small>(写出来的项目就我一个人用)</small>
 
 ### discord-pixiv-publish
 

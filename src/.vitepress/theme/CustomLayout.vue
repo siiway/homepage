@@ -1,34 +1,36 @@
 <script setup lang="ts">
-import DefaultTheme from "vitepress/theme";
+import { useData } from "vitepress";
 import AprilFools from "./AprilFools.vue";
 import EasterEgg from "./EasterEgg.vue";
 import LangRedirect from "./LangRedirect.vue";
-import NavSocialLinks from "./NavSocialLinks.vue";
+import SiteHeader from "./SiteHeader.vue";
+import SitePage from "./SitePage.vue";
 import RouteEnhancements from "./RouteEnhancements.vue";
-import SidebarToggle from "./SidebarToggle.vue";
 import ThemeLayout from "./ThemeLayout.vue";
 
-const { Layout } = DefaultTheme;
+const { frontmatter, page, theme, lang } = useData();
 </script>
 
 <template>
-  <ThemeLayout>
-    <template #nav-bar-title-before>
-      <SidebarToggle />
-    </template>
-    <template #nav-bar-content-after>
-      <NavSocialLinks />
-    </template>
-    <template #nav-screen-content-after>
-      <NavSocialLinks />
-    </template>
-    <template #not-found>
-      <LangRedirect />
-    </template>
-    <template #layout-bottom>
+  <Content v-if="frontmatter.layout === false" />
+  <ThemeLayout v-else>
+    <div class="site" :class="frontmatter.pageClass">
+      <a class="skip" href="#VPContent">{{
+        lang === "zh" ? "跳到正文" : "Skip to content"
+      }}</a>
+      <SiteHeader />
+      <div id="VPContent" class="VPContent" tabindex="-1">
+        <LangRedirect v-if="page.isNotFound" />
+        <Content v-else-if="frontmatter.layout === 'home'" />
+        <SitePage v-else :key="page.relativePath" />
+      </div>
+      <footer class="site-foot" v-if="theme.footer">
+        <p v-html="theme.footer.copyright" />
+        <p v-html="theme.footer.message" />
+      </footer>
       <RouteEnhancements />
       <AprilFools />
       <EasterEgg />
-    </template>
+    </div>
   </ThemeLayout>
 </template>

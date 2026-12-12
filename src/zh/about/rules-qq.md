@@ -101,7 +101,7 @@ SiiWay 团队对 本群规 拥有 最终解释权，**同时适用于 本群规*
 
 ---
 
-<center>请同时阅读 <b>SiiWay 行为准则</b></center>
+<p align="center">请同时阅读 <b>SiiWay 行为准则</b></p>
 
 ---
 

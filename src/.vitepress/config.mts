@@ -1,3 +1,5 @@
+import { fileURLToPath } from "node:url";
+import tailwindcss from "@tailwindcss/postcss";
 import { defineConfig } from "vitepress";
 import rawMembers from "./data/members.json";
 
@@ -39,6 +41,7 @@ export default defineConfig({
   description: "SiiWay Team's Homepage and Official Site",
 
   cleanUrls: true,
+  scrollOffset: 112,
   head: [["link", { rel: "icon", href: "/favicon.svg" }]],
 
   lastUpdated: true,
@@ -47,6 +50,9 @@ export default defineConfig({
   },
 
   vite: {
+    resolve: { alias: { "@": fileURLToPath(new URL("../", import.meta.url)) } },
+    esbuild: { jsx: "automatic" },
+    css: { postcss: { plugins: [tailwindcss()] } },
     ssr: {
       noExternal: ["naive-ui", "vueuc"],
     },
@@ -101,6 +107,7 @@ export default defineConfig({
               { text: "举报", link: "/zh/about/report" },
               { text: "联系我们", link: "/zh/about/contact" },
               { text: "QQ 群规则", link: "/zh/about/rules-qq" },
+              { text: "微信公众号", link: "/zh/about/wechat" },
               { text: "关于此网站", link: "/zh/about/website" },
             ],
           },

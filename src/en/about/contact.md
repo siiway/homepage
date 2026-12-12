@@ -1,16 +1,15 @@
+<script setup>
+import SectionLead from '../../.vitepress/theme/SectionLead.vue'
+import ContactGrid from '../../.vitepress/theme/ContactGrid.vue'
+</script>
+
+<SectionLead art="send">
+
 # Contact
 
-Website: [This](/en/)
+</SectionLead>
 
-E-mail: [Email Protected](https://wss.moe/mail)
-
-Discord: [SiiWay Team](https://wss.moe/dc)
-
-GitHub: [siiway](https://wss.moe/gh)
-
-Telegram Group: [siiway_chat](https://wss.moe/tg)
-
-Telegram Channel: [siiway_chan](https://wss.moe/tgc)
+<ContactGrid />
 
 ## Report
 

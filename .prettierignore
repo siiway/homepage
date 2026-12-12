@@ -1,4 +1,5 @@
 node_modules/
+src/components/liquid-glass/
 src/.vitepress/dist/
 src/.vitepress/cache/
 bun.lock

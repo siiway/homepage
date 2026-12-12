@@ -1,9 +1,16 @@
-# Members
-
 <script setup>
-import { data as d } from '../../.vitepress/data/members-zh.data.ts'
+import SectionLead from '../../.vitepress/theme/SectionLead.vue'
+import MemberDirectory from '../../.vitepress/theme/MemberDirectory.vue'
+import { data as people } from '../../.vitepress/data/portraits.data.ts'
+const count = people.filter(member => !member.sub).length
 </script>
 
-SiiWay 团队目前有 {{ d.count }} 位成员（按加入时间排序）：
+<SectionLead art="people">
 
-<div class="members-grid" v-html="d.members" />
+# Members
+
+SiiWay 团队目前有 {{ count }} 位成员（按加入时间排序）：
+
+</SectionLead>
+
+<MemberDirectory />

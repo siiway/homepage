@@ -48,6 +48,7 @@ const onKey = (e: KeyboardEvent) => {
     return;
   }
 
+  if ((e.target as HTMLElement)?.closest?.("input, textarea, [contenteditable]")) return;
   const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
 
   konamiProgress = key === KONAMI[konamiProgress] ? konamiProgress + 1 : 0;

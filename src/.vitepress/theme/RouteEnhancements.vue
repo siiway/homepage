@@ -79,7 +79,8 @@ onMounted(async () => {
     await prevAfter?.(to);
     done();
     await nextTick();
-    triggerRouteFade();
+    // Sweep captures the destination immediately; a second fade would snapshot it invisible.
+    if (!document.documentElement.hasAttribute("data-sweep")) triggerRouteFade();
     enhanceImages();
   };
 

@@ -1,0 +1,6 @@
+/* Only the kit's utilities, without Tailwind's global reset or VitePress class collisions. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" source(none);
+@source "../../components/liquid-glass/*.tsx";
+@source "./GlassControls.tsx";
+@custom-variant dark (&:where(.dark, .dark *));

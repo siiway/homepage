@@ -2,7 +2,7 @@
 
 原名: wyf，1+1+1+1+1+1+1+1+1+1+1+1+1+1+1 y.o, From Guizhou, China
 
-SiiWay 团队创始人之一 (?)，兼**核心成员** <font color=red size=1> -- 我在提醒你注意看这里 (加群问题)</font>
+SiiWay 团队创始人之一 (?)，兼**核心成员** <small class="profile-alert"> -- 我在提醒你注意看这里 (加群问题)</small>
 
 <!-- 可见我的加群问题提示之多...? -->
 

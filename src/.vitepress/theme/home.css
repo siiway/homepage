@@ -1,0 +1,291 @@
+.tide {
+  --drift-x: 0;
+  --drift-y: 0;
+  display: grid;
+  min-height: max(670px, calc(100svh - var(--foot)));
+  align-items: center;
+  padding: 104px var(--gutter) 10px;
+}
+.tide__water {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 22% 34%, var(--halo) 1%, transparent 53%),
+    radial-gradient(ellipse at 97% 64%, var(--lagoon), transparent 49%),
+    radial-gradient(ellipse at 73% 23%, var(--pool), transparent 58%),
+    var(--sky);
+}
+.tide__water img {
+  position: absolute;
+  width: 104%;
+  max-width: none;
+  height: 57%;
+  left: -2%;
+  bottom: -1%;
+  mask-image: linear-gradient(
+    transparent,
+    #0004 20%,
+    #000 46%,
+    #000 62%,
+    #0005 92%,
+    transparent
+  );
+  mix-blend-mode: hard-light;
+  opacity: 0.83;
+  animation: tide-flow 14s ease-in-out infinite alternate;
+}
+.dark .tide__water img {
+  mix-blend-mode: luminosity;
+  opacity: 0.38;
+}
+[data-clear] .tide__water img {
+  mix-blend-mode: normal;
+  opacity: 0.96;
+}
+.dark[data-clear] .tide__water img {
+  mix-blend-mode: luminosity;
+  opacity: 0.5;
+}
+.tide__stage {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 55% 45%;
+  align-items: center;
+  animation: tide-arrive 0.85s cubic-bezier(0.2, 0.75, 0.18, 1);
+}
+.tide__foreground {
+  position: relative;
+  padding: clamp(38px, 4.6vw, 76px) clamp(30px, 3.8vw, 64px);
+  isolation: isolate;
+}
+.tide__copy {
+  width: 100%;
+  max-width: 100%;
+}
+.tide__title {
+  font-size: clamp(56px, 6.75vw, 102px);
+  font-weight: 800;
+  letter-spacing: -0.058em;
+  line-height: 1.15;
+  white-space: nowrap;
+  user-select: none;
+  color: var(--vp-c-text-1);
+}
+.tide-home .hero-tagline {
+  font-size: clamp(17px, 1.55vw, 24px);
+  line-height: 1.5;
+  min-height: 1.5em;
+  font-weight: 500;
+  color: var(--vp-c-text-2);
+  margin-top: 18px;
+}
+.tide-home .typewriter-cursor {
+  color: var(--vp-c-brand-1);
+}
+.tide__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  min-height: 48px;
+  margin-top: clamp(32px, 3.4vw, 54px);
+}
+.tide__actions > a:first-of-type {
+  order: -1;
+}
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  vertical-align: middle;
+}
+.hero-word-team {
+  margin-inline-start: 0.08em;
+}
+.tide__art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  pointer-events: none;
+  translate: calc(var(--drift-x) * 24px) calc(var(--drift-y) * 19px);
+  transition: translate 0.8s ease-out;
+}
+.tide__mark {
+  position: absolute;
+  width: 100%;
+  top: -6%;
+  filter: drop-shadow(3px 33px 22px #1847923b);
+  animation: tide-hover 6.4s ease-in-out infinite alternate;
+}
+.tide__reflection {
+  position: absolute;
+  left: 17%;
+  width: 56%;
+  height: 15%;
+  bottom: 3%;
+  background: radial-gradient(
+    ellipse,
+    #135b9e56,
+    #0b6e9720 42%,
+    transparent 70%
+  );
+}
+.tide__drop {
+  position: absolute;
+  width: 8%;
+  translate: calc(var(--drift-x) * -57px) calc(var(--drift-y) * -46px);
+  transition: translate 1s ease-out;
+  filter: drop-shadow(0 8px 9px #17729921);
+  animation: tide-hover 4s ease-in-out infinite alternate-reverse;
+}
+.tide__drop--1 {
+  left: 13%;
+  top: 18%;
+  width: 8%;
+}
+.tide__drop--2 {
+  left: 7%;
+  top: 65%;
+  width: 4%;
+  animation-delay: -1s;
+}
+.tide__drop--3 {
+  right: 1%;
+  top: 45%;
+  width: 14%;
+  animation-delay: -2s;
+}
+.tide__drop--4 {
+  right: 18%;
+  top: 74%;
+  width: 6%;
+  animation-delay: -3s;
+}
+.tide__drop--5 {
+  right: 6%;
+  top: 13%;
+  width: 3%;
+  animation-delay: -1.6s;
+}
+@keyframes tide-hover {
+  from {
+    transform: translateY(-8px) rotate(-1deg);
+  }
+  to {
+    transform: translateY(9px) rotate(2deg);
+  }
+}
+@keyframes tide-flow {
+  from {
+    transform: scale(1.02, 1.05);
+  }
+  to {
+    transform: translate(-1%, 1%) scale(1.055, 1.13);
+  }
+}
+@keyframes tide-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1199px) {
+  .tide-home {
+    --gutter: 3%;
+  }
+  .tide__stage {
+    grid-template-columns: 60% 40%;
+  }
+  .tide__foreground {
+    padding-inline: 3vw;
+  }
+  .tide__actions {
+    gap: 8px;
+  }
+}
+@media (max-width: 1050px) {
+  .tide__actions > a {
+    padding-inline: 14px;
+  }
+}
+@media (max-width: 900px) {
+  .tide-home {
+    --gutter: 4%;
+    --foot: 80px;
+  }
+  .tide {
+    min-height: calc(100svh - var(--foot));
+    padding-block: 86px 8px;
+  }
+  .tide__stage {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+  .tide__art {
+    grid-row: 1;
+    width: min(78vw, 42svh, 430px);
+  }
+  .tide__mark {
+    top: 0;
+  }
+  .tide__water img {
+    width: 194%;
+    left: -92%;
+    height: 70%;
+    bottom: 0;
+  }
+  .tide__copy {
+    max-width: 570px;
+  }
+  .tide__foreground {
+    text-align: center;
+    padding: 30px 16px;
+  }
+  .tide__title {
+    font-size: min(14vw, 80px);
+  }
+  .tide-home .hero-tagline {
+    margin-top: 12px;
+    font-size: clamp(14px, 3.8vw, 18px);
+  }
+  .tide__actions {
+    justify-content: center;
+    gap: 12px;
+    margin-top: 26px;
+  }
+}
+@media (max-width: 550px) {
+  .tide__actions {
+    display: grid;
+    grid-template-columns: auto auto;
+  }
+  .tide__actions > button {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+  .tide__actions > a:first-of-type {
+    order: 0;
+  }
+}
+@media (max-width: 365px) {
+  .tide__actions > a {
+    padding-inline: 9px;
+  }
+  .home-link {
+    gap: 4px;
+  }
+  .tide__foreground {
+    padding-inline: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tide__stage,
+  .tide__water img,
+  .tide__drop,
+  .tide__mark,
+  .tide-home .typewriter-cursor {
+    animation: none;
+  }
+}

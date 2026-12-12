@@ -41,19 +41,13 @@ onMounted(() => {
   }
 });
 
-const homeLink = computed(() => {
-  const lang = (
-    navigator.language ||
-    (navigator as any).userLanguage ||
-    "en"
-  ).toLowerCase();
-  return lang.startsWith("zh") ? "/zh/" : "/en/";
-});
+const homeLink = computed(() => route.path.startsWith('/zh/') ? '/zh/' : '/en/');
 </script>
 
 <template>
   <!-- 重定向期间留空，避免 404 内容一闪而过 -->
   <div v-if="!redirecting" class="NotFound">
+    <img src="/siiway-crystal.webp" alt="" width="210" height="210" />
     <p class="code">{{ theme.notFound?.code ?? "404" }}</p>
     <h1 class="title">{{ theme.notFound?.title ?? "PAGE NOT FOUND" }}</h1>
     <div class="divider" />
@@ -77,65 +71,11 @@ const homeLink = computed(() => {
 </template>
 
 <style scoped>
-.NotFound {
-  padding: 64px 24px 96px;
-  text-align: center;
-}
-
-@media (min-width: 768px) {
-  .NotFound {
-    padding: 96px 32px 168px;
-  }
-}
-
-.code {
-  line-height: 64px;
-  font-size: 64px;
-  font-weight: 600;
-}
-
-.title {
-  padding-top: 12px;
-  letter-spacing: 2px;
-  line-height: 20px;
-  font-size: 20px;
-  font-weight: 700;
-}
-
-.divider {
-  margin: 24px auto 18px;
-  width: 64px;
-  height: 1px;
-  background-color: var(--vp-c-divider);
-}
-
-.quote {
-  margin: 0 auto;
-  max-width: 256px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--vp-c-text-2);
-}
-
-.action {
-  padding-top: 20px;
-}
-
-.link {
-  display: inline-block;
-  border: 1px solid var(--vp-c-brand-1);
-  border-radius: 16px;
-  padding: 3px 16px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--vp-c-brand-1);
-  transition:
-    border-color 0.25s,
-    color 0.25s;
-}
-
-.link:hover {
-  border-color: var(--vp-c-brand-2);
-  color: var(--vp-c-brand-2);
-}
+.NotFound {margin:120px auto 40px;width:min(92%,620px);text-align:center;}
+.NotFound img {margin:auto;animation:tide-hover 4s ease-in-out infinite alternate;}
+.code {font-size:clamp(68px,12vw,128px);font-weight:800;letter-spacing:-.06em;line-height:1.1;}
+.title {font-size:20px;font-weight:700;letter-spacing:.12em;}
+.quote {margin:24px auto;max-width:360px;color:var(--vp-c-text-2);}
+.link {display:inline-block;padding:12px 26px;border-radius:30px;background:var(--ink);color:var(--panel);font-weight:700;}
+@media(prefers-reduced-motion: reduce){.NotFound img {animation:none;}}
 </style>

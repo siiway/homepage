@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useData } from "vitepress";
-import { computed, nextTick, onMounted, onUnmounted, ref } from "vue";
+import { computed, onMounted, onUnmounted, ref, useSSRContext } from "vue";
 import socialLinksData from "../data/social-links";
 
 const { lang } = useData();
@@ -16,24 +16,16 @@ function renderIcon(icon: string | { svg: string }): string {
   return `<span class="vpi-social-${icon}" data-icon="${icon}"></span>`;
 }
 
-onMounted(async () => {
-  await nextTick();
-  if (!el.value) return;
-  const spans = el.value.querySelectorAll<HTMLElement>("[data-icon]");
-  spans.forEach((span) => {
-    const icon = span.dataset.icon!;
-    const style = getComputedStyle(span);
-    if ((style.maskImage || (style as any).webkitMaskImage) === "none") {
-      span.style.setProperty(
-        "--icon",
-        `url('https://api.iconify.design/simple-icons/${icon}.svg')`,
-      );
-    }
-  });
-});
+// Have VitePress bundle the masks for the menu and contact grid in vp-icons.css.
+if (import.meta.env.SSR) {
+  const context = useSSRContext<{ vpSocialIcons: Set<string> }>();
+  for (const { icon } of links.value) {
+    if (typeof icon === "string") context?.vpSocialIcons.add(icon);
+  }
+}
 
-function onBlur() {
-  open.value = false;
+function onBlur(event: FocusEvent) {
+  if (!el.value?.contains(event.relatedTarget as Node)) open.value = false;
 }
 
 function clickOutside(e: MouseEvent) {
@@ -56,8 +48,8 @@ onUnmounted(() => {
     ref="el"
     class="nav-social-links"
     :class="{ open }"
-    @mouseenter="open = true"
-    @mouseleave="open = false"
+    @focusout="onBlur"
+    @keydown.esc="open = false"
   >
     <button
       type="button"
@@ -66,7 +58,6 @@ onUnmounted(() => {
       :aria-expanded="open"
       :aria-label="label"
       @click="open = !open"
-      @blur="onBlur"
     >
       <svg
         class="link-icon"
@@ -212,17 +203,5 @@ onUnmounted(() => {
 .dropdown-leave-to {
   opacity: 0;
   transform: translateY(-4px);
-}
-</style>
-
-<style>
-.VPNavBar .nav-social-links {
-  display: none;
-}
-
-@media (min-width: 768px) {
-  .VPNavBar .nav-social-links {
-    display: flex;
-  }
 }
 </style>

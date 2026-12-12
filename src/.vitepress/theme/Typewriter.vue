@@ -76,7 +76,11 @@ function startTyping() {
 }
 
 onMounted(() => {
-  startTyping();
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    displayText.value = texts[0];
+  } else {
+    startTyping();
+  }
 });
 
 onBeforeUnmount(() => {
@@ -85,7 +89,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <p class="hero-tagline typewriter">
+  <p class="hero-tagline typewriter" :aria-label="texts[0]">
     <span class="typewriter-text">{{ displayText }}</span
     ><span class="typewriter-cursor">{{ cursorChar }}</span>
   </p>

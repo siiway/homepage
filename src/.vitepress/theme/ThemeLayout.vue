@@ -3,11 +3,9 @@
 import { NConfigProvider } from "naive-ui/es/config-provider";
 import { darkTheme } from "naive-ui/es/themes";
 import { useData } from "vitepress";
-import DefaultTheme from "vitepress/theme";
 import { computed, nextTick, provide } from "vue";
 
 const { isDark } = useData();
-const { Layout } = DefaultTheme;
 const naiveTheme = computed(() => (isDark.value ? darkTheme : null));
 const isBrowser =
   typeof window !== "undefined" && typeof document !== "undefined";
@@ -50,26 +48,7 @@ provide("toggle-appearance", async ({ clientX: x, clientY: y }: MouseEvent) => {
 
 <template>
   <NConfigProvider :theme="naiveTheme">
-    <Layout>
-      <template #nav-bar-title-before>
-        <slot name="nav-bar-title-before" />
-      </template>
-      <template #nav-bar-content-before>
-        <slot name="nav-bar-content-before" />
-      </template>
-      <template #nav-bar-content-after>
-        <slot name="nav-bar-content-after" />
-      </template>
-      <template #nav-screen-content-after>
-        <slot name="nav-screen-content-after" />
-      </template>
-      <template #not-found>
-        <slot name="not-found" />
-      </template>
-      <template #layout-bottom>
-        <slot name="layout-bottom" />
-      </template>
-    </Layout>
+    <slot />
   </NConfigProvider>
 </template>
 
@@ -88,13 +67,5 @@ provide("toggle-appearance", async ({ clientX: x, clientY: y }: MouseEvent) => {
 ::view-transition-new(root),
 .dark::view-transition-old(root) {
   z-index: 9999;
-}
-
-.VPSwitchAppearance {
-  width: 22px !important;
-}
-
-.VPSwitchAppearance .check {
-  transform: none !important;
 }
 </style>
