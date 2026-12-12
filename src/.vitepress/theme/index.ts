@@ -1,4 +1,4 @@
-import DefaultTheme from "vitepress/theme";
+import "./base.css";
 import "@fontsource-variable/manrope";
 import "./style.css";
 import "./home.css";
@@ -10,7 +10,6 @@ import NCard from "./NCard.vue";
 import NCardRow from "./NCardRow.vue";
 
 export default {
-  extends: DefaultTheme,
   Layout: CustomLayout,
   enhanceApp({ app }) {
     app.component("NCard", NCard);

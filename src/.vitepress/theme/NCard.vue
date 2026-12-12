@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { NCard as NaiveCard } from "naive-ui/es/card";
-import { computed, useAttrs } from "vue";
+import GlassMount from "./GlassMount.vue";
+import { siGithub } from "simple-icons";
+import { computed, shallowRef } from "vue";
 import { withBase } from "vitepress";
 
 const props = defineProps<{
@@ -11,8 +12,12 @@ const props = defineProps<{
   rightIcon?: string;
 }>();
 
-const attrs = useAttrs();
-const leadingIcon = computed(() => props.leftIcon ?? props.icon);
+const target = shallowRef<HTMLDivElement | null>(null);
+const leadingIcon = computed(
+  () =>
+    props.leftIcon ??
+    (props.icon === "vpi-social-github" ? siGithub.svg : props.icon),
+);
 const isExternal = computed(() => /^https?:\/\//.test(props.link ?? ""));
 const href = computed(() => {
   if (!props.link) return undefined;
@@ -33,38 +38,41 @@ function isRawSvg(icon?: string): icon is string {
     :target="isExternal ? '_blank' : undefined"
     :rel="isExternal ? 'noopener noreferrer' : undefined"
   >
-    <NaiveCard v-bind="attrs" embedded>
-      <template v-if="title || leadingIcon || rightIcon" #header>
-        <span class="siiway-n-card-title">
-          <span
-            v-if="isRawSvg(leadingIcon)"
-            class="siiway-n-card-icon is-raw-svg"
-            v-html="leadingIcon"
-            aria-hidden="true"
-          />
-          <span
-            v-else-if="leadingIcon"
-            class="siiway-n-card-icon"
-            :class="leadingIcon"
-            aria-hidden="true"
-          />
-          <span class="siiway-n-card-title-text">{{ title }}</span>
-          <span
-            v-if="isRawSvg(rightIcon)"
-            class="siiway-n-card-icon is-right is-raw-svg"
-            v-html="rightIcon"
-            aria-hidden="true"
-          />
-          <span
-            v-else-if="rightIcon"
-            class="siiway-n-card-icon is-right"
-            :class="rightIcon"
-            aria-hidden="true"
-          />
-        </span>
-      </template>
-      <slot />
-    </NaiveCard>
+    <GlassMount part="pane" @content="target = $event" />
+    <Teleport :to="target ?? 'body'" :disabled="!target">
+      <div class="card-copy">
+        <template v-if="title || leadingIcon || rightIcon">
+          <span class="siiway-n-card-title">
+            <span
+              v-if="isRawSvg(leadingIcon)"
+              class="siiway-n-card-icon is-raw-svg"
+              v-html="leadingIcon"
+              aria-hidden="true"
+            />
+            <span
+              v-else-if="leadingIcon"
+              class="siiway-n-card-icon"
+              :class="leadingIcon"
+              aria-hidden="true"
+            />
+            <span class="siiway-n-card-title-text">{{ title }}</span>
+            <span
+              v-if="isRawSvg(rightIcon)"
+              class="siiway-n-card-icon is-right is-raw-svg"
+              v-html="rightIcon"
+              aria-hidden="true"
+            />
+            <span
+              v-else-if="rightIcon"
+              class="siiway-n-card-icon is-right"
+              :class="rightIcon"
+              aria-hidden="true"
+            />
+          </span>
+        </template>
+        <slot />
+      </div>
+    </Teleport>
   </component>
 </template>
 
@@ -76,23 +84,9 @@ function isRawSvg(icon?: string): icon is string {
   text-decoration: none;
 }
 
-.siiway-n-card :deep(.n-card) {
-  overflow: hidden;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 14px;
-  transition: border-color 0.2s ease;
+.card-copy {
+  padding: 24px;
 }
-
-.siiway-n-card :deep(.n-card-header) {
-  padding-bottom: 8px;
-}
-
-.siiway-n-card :deep(.n-card-header__main) {
-  color: var(--vp-c-text-1);
-  font-size: 18px;
-  font-weight: 700;
-}
-
 .siiway-n-card-title {
   display: flex;
   align-items: center;
@@ -128,17 +122,7 @@ function isRawSvg(icon?: string): icon is string {
   color: var(--vp-c-text-3);
 }
 
-.siiway-n-card :deep(.n-card__content) {
-  color: var(--vp-c-text-2);
-  line-height: 1.7;
-}
-
-.siiway-n-card.is-link:focus-visible {
-  outline: none;
-}
-
-.siiway-n-card.is-link:hover :deep(.n-card),
-.siiway-n-card.is-link:focus-visible :deep(.n-card) {
-  border-color: var(--vp-c-brand-1);
+.siiway-n-card.is-link:hover {
+  color: var(--vp-c-brand-1);
 }
 </style>

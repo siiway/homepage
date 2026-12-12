@@ -16,7 +16,8 @@
     "src/**/*.ts",
     "src/**/*.mts",
     "src/**/*.tsx",
-    "src/.vitepress/theme/**/*.tsx"
+    "src/.vitepress/theme/**/*.tsx",
+    "src/.vitepress/theme/**/*.d.ts"
   ],
   "exclude": ["node_modules", "src/.vitepress/dist", "src/.vitepress/cache"]
 }

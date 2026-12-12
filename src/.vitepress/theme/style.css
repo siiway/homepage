@@ -58,7 +58,8 @@ body {
   --vp-c-divider: var(--line);
   --vp-c-text-3: #506982;
   --vp-c-bg: var(--panel);
-  --vp-nav-bg-color: var(--panel);
+  --vp-c-bg-soft: var(--panel);
+  --vp-c-bg-mute: var(--vp-c-brand-soft);
   --shadow: 0 12px 32px -14px #295b902b, inset 0 1px 2px #ffffff40;
   color: var(--vp-c-text-1);
   display: flex;
@@ -81,7 +82,7 @@ body {
   --surface: #0c254666;
   --sheet: #071a38ba;
 }
-.site :focus-visible {
+.site :focus-visible:not([data-glass-host] *) {
   outline: 3px solid var(--vp-c-brand-1);
   outline-offset: 3px;
 }
@@ -124,128 +125,69 @@ body {
   top: 10px;
   background: color-mix(in srgb, var(--panel) 96%, transparent);
 }
-.mast__brand,
-.mast__language,
-.mast__locale,
-.mast__icon,
-.mast__links,
-.mast__drawer a {
+.mast__brand {
   display: flex;
   align-items: center;
-  gap: 8px;
-}
-.mast__brand {
-  font-size: 18px;
+  gap: 10px;
   font-weight: 800;
+  font-size: 18px;
   letter-spacing: -0.04em;
   white-space: nowrap;
 }
-.mast__brand img {
-  height: 29px;
-  width: 29px;
+.mast__dock {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.mast__dock > * {
+  display: flex;
+  align-items: center;
 }
 .mast__links {
   margin-inline: auto;
-  gap: 2px;
 }
-.mast__links a,
-.mast__language,
-.mast__icon,
-.mast .DocSearch-Button,
-.mast__drawer a {
-  border-radius: 40px;
-  transition:
-    color 0.22s,
-    background-color 0.22s;
-}
-.mast__links a {
-  padding: 7px 18px;
-}
-.mast__language {
-  font-size: 12px;
-  padding: 8px;
-  gap: 5px;
-}
-.mast__language span {
-  font-size: 17px;
-}
-.mast__icon,
-.nav-sweep {
-  width: 40px;
-  height: 40px;
-  flex: none;
-  justify-content: center;
-  font-size: 18px;
-}
-.mast__icon .vpi-moon,
-.dark .mast__icon .vpi-sun,
-.mast__menu,
-.mast__drawer,
-.mast .DocSearch-Button-Keys {
+.mast__dock .mast__menu {
   display: none;
 }
-.dark .mast__icon .vpi-moon {
-  display: block;
+/* Scroll the rows, not the popup: the refraction surface travels outside its bounds. */
+.site-menu [data-glass-list] {
+  max-height: min(68dvh, calc(100dvh - 126px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
 }
-.mast .VPNavBarSearch {
-  padding: 0;
-  flex-grow: 0;
+.site-menu [role="menuitem"] {
+  flex-shrink: 0;
 }
-.mast .DocSearch-Button {
-  background: transparent;
-  padding: 0 10px;
-  min-width: 40px;
-  margin: 0;
-  justify-content: center;
+.mast__language {
+  width: 134px;
+  justify-content: flex-end;
 }
-.mast .DocSearch-Button-Placeholder {
-  color: inherit;
+.finder {
+  position: absolute;
+  top: calc(100% + 12px);
+  width: min(490px, 100%);
+  right: 0;
+  z-index: 2;
 }
-.mast :is(a, button):hover,
-.mast [aria-current],
-.mast .DocSearch-Button:hover {
-  background-color: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
+.site-menu [aria-current="page"] {
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
-.mast .mast__brand:hover,
-.mast .nav-sweep button:hover {
-  background: transparent;
+.network-icon {
+  display: grid;
+  place-items: center;
 }
-.nav-sweep button[aria-pressed="true"] {
-  color: var(--vp-c-brand-1);
+.network-icon svg,
+.channel__icon span svg {
+  fill: currentColor;
 }
-.mast .nav-social-links .dropdown-panel {
-  border-radius: 21px;
-  box-shadow: var(--shadow);
-  max-height: 72svh;
-  overflow: auto;
-}
-/* Keep mask icons out of the solid fills sampled during a Sweep. */
-.mast :is([class^="vpi-"], .vp-icon):not(.bg) {
-  background-color: transparent;
-}
-.mast :is([class^="vpi-"], .vp-icon):not(.bg)::after {
-  content: "";
-  display: block;
-  width: 100%;
-  height: 100%;
-  background-color: currentColor;
-}
-.VPLocalSearchBox.VPLocalSearchBox .shell {
-  border-radius: 26px;
-  border: 1px solid #99c8ef80;
-  box-shadow: 0 20px 80px #04295344;
-  --vp-c-brand-1: #2366b1;
-  --vp-c-bg: #f4faff;
-  --vp-local-search-bg: var(--vp-c-bg);
-  font-family: "Manrope Variable", var(--vp-font-family-base);
-}
-.dark .VPLocalSearchBox.VPLocalSearchBox .shell {
-  --vp-c-bg: #0d203d;
-  --vp-c-brand-1: #8cecff;
-}
-.VPLocalSearchBox .shell :is(.search-bar, .result) {
-  border-radius: 16px;
+.network-icon svg[width] {
+  width: 1em;
+  height: 1em;
 }
 .site-foot {
   display: flex;
@@ -263,86 +205,24 @@ body {
 .site-foot a:hover {
   text-decoration: underline;
 }
-.unfold-enter-active,
-.unfold-leave-active {
-  transition:
-    opacity 0.2s,
-    transform 0.25s;
-  transform-origin: top right;
-}
-.unfold-enter-from,
-.unfold-leave-to {
-  opacity: 0;
-  transform: translateY(-6px) scale(0.96);
-}
-@media (max-width: 1100px) {
-  .mast .DocSearch-Button-Placeholder,
-  .mast .nav-social-links .trigger-label {
+@media (max-width: 1050px) {
+  .mast__dock :is(.mast__links, .mast__social) {
     display: none;
   }
-  .mast__links a {
-    padding-inline: 12px;
-  }
-  .mast {
-    padding-inline: 18px 12px;
-  }
-}
-@media (max-width: 900px) {
-  .site {
-    --gutter: 4%;
-    --foot: 80px;
-  }
-  .mast {
-    top: 12px;
-    height: 56px;
-    padding-inline: 16px 8px;
-    gap: 4px;
-  }
-  .mast__brand {
-    font-size: 16px;
-    margin-right: auto;
-    gap: 5px;
-  }
-  .mast__brand img {
-    height: 24px;
-    width: 24px;
-  }
-  .mast__links,
-  .site .mast .nav-social-links {
-    display: none;
-  }
-  .mast__menu {
+  .mast__dock .mast__menu {
     display: flex;
   }
-  .mast__drawer {
-    position: absolute;
-    right: 0;
-    top: calc(100% + 8px);
-    width: min(100%, 410px);
-    max-height: calc(100dvh - 100px);
-    padding: 15px;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    background: var(--panel);
-    overflow: auto;
-    border: 1px solid var(--edge);
-    border-radius: 26px;
-    box-shadow: 0 18px 55px #092a5733;
-  }
-  .mast__drawer strong {
-    grid-column: 1/-1;
-    margin: 12px 12px 4px;
-    padding-top: 12px;
-    border-top: 1px solid var(--line);
-    color: var(--vp-c-brand-1);
-  }
-  .mast__drawer a {
-    padding: 10px 12px;
-    line-height: 1.45;
-  }
 }
-@media (max-width: 550px) {
-  .mast__language {
+@media (max-width: 610px) {
+  .mast {
+    inset-inline: 12px;
+    padding-inline: 14px 7px;
+    top: 14px;
+  }
+  .mast__dock .mast__theme {
+    display: none;
+  }
+  .mast__brand span {
     display: none;
   }
   .site-foot {
@@ -352,30 +232,32 @@ body {
     font-size: 12px;
   }
 }
-@media (max-width: 380px) {
+@media (max-width: 394px) {
   .mast {
-    gap: 0;
-    padding-inline: 9px 3px;
-  }
-  .mast__brand {
-    font-size: 14px;
-    gap: 2px;
+    inset-inline: 6px;
+    padding-inline: 8px 5px;
   }
   .mast__brand img {
-    width: 19px;
+    width: 24px;
   }
-  .mast .DocSearch-Button {
-    padding: 0;
-    min-width: 34px;
+}
+@media (max-width: 366px) {
+  .mast {
+    inset-inline: 3px;
+    padding-inline: 5px;
   }
-  .mast__icon {
-    width: 36px;
+  .mast__brand {
+    display: none;
+  }
+  .mast__dock {
+    justify-content: space-between;
+  }
+  .mast__language {
+    width: auto;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mast,
-  .unfold-enter-active,
-  .unfold-leave-active {
+  .mast {
     transition: none;
   }
 }

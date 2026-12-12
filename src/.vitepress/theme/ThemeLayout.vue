@@ -1,12 +1,8 @@
-<!-- 官方的外观切换组件： https://vitepress.dev/zh/guide/extending-default-theme#on-appearance-toggle -->
 <script setup lang="ts">
-import { NConfigProvider } from "naive-ui/es/config-provider";
-import { darkTheme } from "naive-ui/es/themes";
 import { useData } from "vitepress";
-import { computed, nextTick, provide } from "vue";
+import { nextTick, provide } from "vue";
 
 const { isDark } = useData();
-const naiveTheme = computed(() => (isDark.value ? darkTheme : null));
 const isBrowser =
   typeof window !== "undefined" && typeof document !== "undefined";
 
@@ -47,9 +43,7 @@ provide("toggle-appearance", async ({ clientX: x, clientY: y }: MouseEvent) => {
 </script>
 
 <template>
-  <NConfigProvider :theme="naiveTheme">
-    <slot />
-  </NConfigProvider>
+  <slot />
 </template>
 
 <style>

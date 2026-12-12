@@ -1,86 +1,24 @@
-import { useSyncExternalStore } from "react";
+import {
+  Navigation,
+  ReadingControls,
+  Icon,
+  useClarity,
+  turn,
+  type NavigationState,
+  type ReadingState,
+} from "./Navigation";
+import { GlassInput } from "@/components/liquid-glass/glass-input";
 import { createRoot } from "react-dom/client";
 import type { Router } from "vitepress";
 import { GlassButton } from "@/components/liquid-glass/glass-button";
-import { GlassActionButton } from "@/components/liquid-glass/glass-action-button";
 import { GlassCard } from "@/components/liquid-glass/glass-card";
-import { sweepFrom, sweepPage } from "@/components/liquid-glass/glass-sweep";
 import { data as portraits } from "../data/portraits.data";
 
-export type GlassPart = "sweep" | "pane" | "actions";
-const RIPPLE = {
-  colors: ["#263fc3", "#338fff", "#52ead5", "#eaffff"],
-  tune: {
-    gather: 340,
-    snap: 360,
-    ripple: 1.25,
-    wave: {
-      anticipation: 0.23,
-      travel: 1.7,
-      rimFade: 1.3,
-      hairlineFade: 1.2,
-      particleLife: 1.5,
-      amplitude: 32,
-      lensWidth: 96,
-      blur: 8,
-      strength: 0.88,
-    },
-  },
-};
-
-const listeners = new Set<() => void>();
-function subscribe(listener: () => void) {
-  listeners.add(listener);
-  return () => listeners.delete(listener);
-}
-function isClear() {
-  return document.documentElement.hasAttribute("data-clear");
-}
-function toggleClarity() {
-  document.documentElement.toggleAttribute("data-clear");
-  listeners.forEach((listener) => listener());
-}
-
-function SweepButton({ label }: { label: string }) {
-  const clear = useSyncExternalStore(subscribe, isClear);
-  return (
-    <GlassButton
-      className="w-10 !px-0"
-      title={label}
-      aria-label={label}
-      aria-pressed={clear}
-      tint={0.12}
-      onClick={(event) => {
-        const playing = sweepPage({
-          ...sweepFrom(event.currentTarget, "center"),
-          ...RIPPLE,
-          work: document.fonts.ready,
-          change: toggleClarity,
-        });
-        if (!playing) toggleClarity();
-      }}
-    >
-      <svg
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        strokeWidth="1.85"
-        fill={clear ? "currentColor" : "none"}
-        aria-hidden="true"
-      >
-        <path d="M12 2C10 5.4 4.6 10 4.6 14.5a7.4 7.4 0 0 0 14.8 0C19.4 10 14 5.4 12 2Z" />
-        <path
-          d="M8.3 14.6a3.8 3.8 0 0 0 3 3.7"
-          stroke={clear ? "white" : "currentColor"}
-          strokeLinecap="round"
-        />
-      </svg>
-    </GlassButton>
-  );
-}
-
+export type GlassPart =
+  "navigation" | "reader" | "tile" | "filter" | "pane" | "actions";
 type ContentRef = (node: HTMLDivElement | null) => void;
 function TextPane({ contentRef }: { contentRef: ContentRef }) {
-  const clear = useSyncExternalStore(subscribe, isClear);
+  const clear = useClarity();
   return (
     <GlassCard
       className="rounded-[36px]"
@@ -98,8 +36,25 @@ function TextPane({ contentRef }: { contentRef: ContentRef }) {
   );
 }
 
+function TilePane() {
+  const clear = useClarity();
+  return (
+    <GlassCard
+      aria-hidden="true"
+      className="size-full rounded-[24px]"
+      tint={clear ? 0.18 : 0.62}
+      blur={clear ? 0 : 3}
+      optics={{
+        dark: { tintColor: "#0b2446" },
+        borderAlpha: 0.46,
+        borderColor: "#ffffff",
+      }}
+    />
+  );
+}
+
 function prepareMembers() {
-  // Warm the first row while the droplet merges. Missing portraits never block navigation.
+  // Warm the first row while the wave gathers. Missing portraits never block navigation.
   return Promise.allSettled(
     portraits.slice(0, 6).map(({ avatar }) => {
       const image = new Image();
@@ -113,20 +68,18 @@ function HomeActions({ lang, router }: { lang: string; router: Router }) {
   const zh = lang === "zh";
   return (
     <>
-      <GlassActionButton
+      <GlassButton
         size="lg"
         tint={0.14}
-        pendingLabel={zh ? "加载中" : "Loading"}
-        successLabel={zh ? "成员简介" : "Members"}
-        onAction={prepareMembers}
-        sweep={{
-          ...RIPPLE,
-          from: "center",
-          change: () => router.go("/" + lang + "/members/"),
-        }}
+        icon={<Icon name="arrow" />}
+        onClick={(event) =>
+          turn(event.currentTarget, prepareMembers(), () =>
+            router.go("/" + lang + "/members/"),
+          )
+        }
       >
         {zh ? "成员简介" : "Members"}
-      </GlassActionButton>
+      </GlassButton>
       <GlassButton
         asChild
         size="lg"
@@ -170,13 +123,38 @@ function HomeActions({ lang, router }: { lang: string; router: Router }) {
   );
 }
 
-export function mountGlass(host: HTMLElement, contentRef: ContentRef) {
+export function mountGlass(
+  host: HTMLElement,
+  contentRef: ContentRef,
+  onQuery: (text: string) => void,
+) {
   const root = createRoot(host);
   return {
-    render(part: GlassPart, lang: string, router: Router) {
+    render(
+      part: GlassPart,
+      lang: string,
+      router: Router,
+      navigation?: NavigationState,
+      reading?: ReadingState,
+    ) {
+      const zh = lang === "zh";
       root.render(
-        part === "sweep" ? (
-          <SweepButton label={lang === "zh" ? "通透一下" : "Toggle clarity"} />
+        navigation ? (
+          <Navigation {...navigation} lang={lang} router={router} />
+        ) : reading ? (
+          <ReadingControls {...reading} router={router} />
+        ) : part === "tile" ? (
+          <TilePane />
+        ) : part === "filter" ? (
+          <GlassInput
+            size="lg"
+            className="w-full"
+            start={<Icon name="search" />}
+            aria-label={zh ? "搜索成员" : "Search members"}
+            clearLabel={zh ? "清除" : "Clear"}
+            placeholder={zh ? "搜索成员或座右铭" : "Search names or mottos"}
+            onValueChange={onQuery}
+          />
         ) : part === "pane" ? (
           <TextPane contentRef={contentRef} />
         ) : (

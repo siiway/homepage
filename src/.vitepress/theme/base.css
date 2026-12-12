@@ -1,0 +1,220 @@
+/* The site owns typography, prose and code; no default theme styles. */
+:root {
+  --vp-font-family-base:
+    system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --vp-c-danger-1: #bb2242;
+  font:
+    16px/1.5 "Manrope Variable",
+    var(--vp-font-family-base);
+  background: #e3f3ff;
+  color: #11284c;
+  text-size-adjust: 100%;
+}
+:root.dark {
+  color-scheme: dark;
+  background: #06162f;
+  color: #f4fcff;
+  --vp-c-danger-1: #ff99ad;
+}
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  border: 0 solid;
+  margin: 0;
+  padding: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  background: none;
+  letter-spacing: inherit;
+}
+button:not(:disabled) {
+  cursor: pointer;
+}
+img,
+svg {
+  display: block;
+  vertical-align: middle;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+[hidden]:not([hidden="until-found"]) {
+  display: none !important;
+}
+strong,
+b {
+  font-weight: 700;
+}
+:where(.paper) :is(h1, h2, h3, h4, h5, h6) {
+  position: relative;
+  scroll-margin-top: 110px;
+}
+.paper :is(h3, h4, h5, h6) {
+  margin-block: 1.4em 0.6em;
+}
+.header-anchor {
+  position: absolute;
+  left: -0.85em;
+  opacity: 0;
+  color: var(--vp-c-brand-1);
+}
+.header-anchor::before {
+  content: "#";
+}
+:hover > .header-anchor,
+.header-anchor:focus-visible {
+  opacity: 1;
+}
+.paper
+  :where(
+    p,
+    ul,
+    ol,
+    details,
+    blockquote,
+    table,
+    hr,
+    .custom-block,
+    div[class*="language-"]
+  ) {
+  margin-block: 1em;
+}
+.paper :where(ul, ol) {
+  padding-inline-start: 1.5em;
+}
+.paper li + li {
+  margin-top: 0.35em;
+}
+.paper li :is(ul, ol) {
+  margin-block: 0.25em;
+}
+.folio--story
+  .paper
+  :where(p, li, td, blockquote)
+  a:not(.tile, .siiway-n-card) {
+  color: var(--vp-c-brand-1);
+  text-decoration: underline;
+}
+.paper hr {
+  border-top: 1px solid var(--line);
+}
+.paper table {
+  display: block;
+  max-width: 100%;
+  overflow: auto;
+  border-collapse: collapse;
+  text-align: left;
+}
+.paper :is(th, td) {
+  border: 1px solid var(--line);
+}
+.paper .custom-block {
+  background: var(--vp-c-brand-soft);
+  border-inline-start: 4px solid var(--vp-c-brand-1);
+}
+.paper .custom-block.warning {
+  background: #ffbf281f;
+  border-color: #de9219;
+}
+.paper .custom-block.danger {
+  background: #ff305218;
+  border-color: var(--vp-c-danger-1);
+}
+.custom-block-title {
+  font-weight: 750;
+}
+.paper :is(.custom-block, blockquote) > :first-child {
+  margin-top: 0;
+}
+.paper :is(.custom-block, blockquote) > :last-child {
+  margin-bottom: 0;
+}
+.paper code {
+  font:
+    0.9em/1.7 Consolas,
+    monospace;
+}
+.paper :not(pre) > code {
+  background: var(--vp-code-bg);
+  color: var(--vp-code-color);
+  padding: 0.14em 0.4em;
+  border-radius: 6px;
+}
+.paper div[class*="language-"] {
+  position: relative;
+  background: var(--vp-code-block-bg);
+  overflow: hidden;
+}
+.paper pre {
+  padding: 26px 22px 20px;
+  tab-size: 2;
+}
+.shiki span {
+  color: var(--shiki-light);
+}
+.dark .shiki span {
+  color: var(--shiki-dark);
+}
+.paper .lang,
+.paper .copy {
+  position: absolute;
+  right: 14px;
+  top: 8px;
+  font: 12px/1.6 var(--vp-font-family-base);
+  color: var(--vp-c-text-2);
+}
+.paper .copy {
+  z-index: 1;
+  border-radius: 16px;
+  background: var(--panel);
+  padding: 4px 12px;
+  opacity: 0;
+}
+.paper .copy::after {
+  content: "Copy";
+}
+.paper .copy.copied::after {
+  content: "Copied";
+}
+:lang(zh) .paper .copy::after {
+  content: "复制";
+}
+:lang(zh) .paper .copy.copied::after {
+  content: "已复制";
+}
+.paper :hover > .copy,
+.paper .copy:focus-visible,
+.paper .copy.copied {
+  opacity: 1;
+}
+[class^="vpi-"] {
+  display: inline-grid;
+  place-items: center;
+  line-height: 1;
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+}
+.vpi-chevron-right::before {
+  content: "›";
+}
+.vpi-arrow-right::before {
+  content: "→";
+}
+.vpi-arrow-left::before {
+  content: "←";
+}
+.vpi-square-pen::before {
+  content: "✎";
+}

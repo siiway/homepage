@@ -16,9 +16,10 @@
     "@ui-sdk/core": "0.1.0-beta.13",
     "@ui-sdk/react": "0.1.0-beta.13",
     "@vueuse/core": "12.8.2",
-    "naive-ui": "^2.44.1",
+    "minisearch": "7.2.0",
     "react": "19",
     "react-dom": "19",
+    "simple-icons": "16.18.1",
     "vitepress": "^1.6.4"
   },
   "scripts": {

@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import GlassMount from "./GlassMount.vue";
 import { useData } from "vitepress";
 import { computed } from "vue";
-import social from "../data/social-links";
+import social, { socialIcons } from "../data/social-links";
 const { lang } = useData();
 const channels = computed(() => {
   const zh = lang.value === "zh";
@@ -11,13 +12,13 @@ const channels = computed(() => {
       label: zh ? "官网" : "Website",
       link: zh ? "/" : "/en/",
       value: zh ? "本站" : "This",
-      icon: "web",
+      icon: "web" as const,
     },
     {
       label: "E-mail",
       link: "https://wss.moe/mail",
       value: "Email Protected",
-      icon: "mail",
+      icon: "mail" as const,
     },
     ...[
       ["qq", "QQ 群", "Here"],
@@ -35,7 +36,7 @@ const channels = computed(() => {
         const link = "https://wss.moe/" + id;
         const icon =
           links.find((item) => item.link === link)?.icon ??
-          (id === "tg" ? "telegram" : "cloud");
+          (id === "tg" ? ("telegram" as const) : ("cloud" as const));
         return { link, label, value, icon };
       }),
   ];
@@ -52,10 +53,11 @@ const channels = computed(() => {
       :target="item.link.startsWith('http') ? '_blank' : undefined"
       rel="noopener"
     >
+      <GlassMount part="tile" class="tile__surface" />
       <span class="channel__icon" aria-hidden="true">
         <span v-if="typeof item.icon === 'object'" v-html="item.icon.svg" />
         <svg
-          v-else-if="['web', 'mail', 'cloud'].includes(item.icon)"
+          v-else-if="!(item.icon in socialIcons)"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -75,10 +77,14 @@ const channels = computed(() => {
             d="M6 19a5 5 0 1 1 0-10 7 7 0 0 1 13 1 4.6 4.6 0 0 1-1 9Z"
           />
         </svg>
-        <span v-else :class="'vpi-social-' + item.icon" />
+        <span
+          v-else
+          v-html="socialIcons[item.icon as keyof typeof socialIcons].svg"
+        />
       </span>
       <div>
-        <strong>{{ item.label }}</strong><span>{{ item.value }}</span>
+        <strong>{{ item.label }}</strong
+        ><span>{{ item.value }}</span>
       </div>
       <span class="vpi-arrow-right" aria-hidden="true" />
     </a>

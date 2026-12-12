@@ -115,14 +115,17 @@ const target = shallowRef<HTMLDivElement | null>(null);
         </footer>
         <nav v-if="!landing && section" class="journey">
           <a v-if="previous" :href="previous.link" class="tile"
-            ><span class="vpi-arrow-left" />
+            ><GlassMount part="tile" class="tile__surface" /><span
+              class="vpi-arrow-left"
+            />
             <div>
               {{ theme.docFooter?.prev ?? "Previous page"
               }}<strong>{{ previous.text }}</strong>
             </div></a
           >
           <a v-if="next" :href="next.link" class="tile journey__next"
-            ><div>
+            ><GlassMount part="tile" class="tile__surface" />
+            <div>
               {{ theme.docFooter?.next ?? "Next page"
               }}<strong>{{ next.text }}</strong>
             </div>

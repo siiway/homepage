@@ -120,31 +120,7 @@
 }
 
 .directory-filter {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  min-height: 44px;
-  background: var(--surface);
-  color: var(--vp-c-text-2);
-  padding: 6px 18px;
-  border-radius: 24px;
-  border: 1px solid var(--edge);
-  box-shadow: var(--shadow);
-}
-.directory-filter input {
-  width: 195px;
-  font-size: 14px;
-  background: none;
-  color: inherit;
-}
-.directory-filter input::placeholder {
-  color: var(--vp-c-text-2);
-}
-.directory-filter input:focus {
-  outline: none;
-}
-.directory-filter:focus-within {
-  outline: 2px solid var(--vp-c-brand-1);
+  width: min(360px, 100%);
 }
 .members-grid,
 .channel-grid,
@@ -181,7 +157,19 @@
 .folio--dev.folio--landing .paper li a:active {
   transform: translateY(1px);
 }
-.tile > div {
+.site a.tile:has(.tile__surface) {
+  isolation: isolate;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.tile__surface {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.tile > div:not(.tile__surface) {
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -192,7 +180,7 @@
   font-weight: 800;
   letter-spacing: -0.025em;
 }
-.tile div span {
+.tile > div:not(.tile__surface) span {
   display: block;
   font-size: 14px;
   line-height: 1.55;
@@ -264,7 +252,7 @@
 .credits,
 .journey,
 .crumb,
-.reader__top,
+.reader__tools,
 .credits a {
   display: flex;
   align-items: center;
@@ -467,10 +455,7 @@
   max-width: 100%;
   height: auto;
 }
-.folio .paper .siiway-n-card .n-card {
-  border-radius: 22px;
-  background: var(--surface);
-}
+
 .folio .paper .siiway-n-card-row {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
 }
@@ -503,9 +488,7 @@
   border-radius: 26px;
   padding: 22px;
   font-size: 14px;
-  max-height: calc(100svh - 125px);
-  overflow: auto;
-  scrollbar-width: thin;
+  z-index: 3;
 }
 .reader__progress {
   height: 4px;
@@ -519,32 +502,18 @@
   transform-origin: left;
   background: linear-gradient(90deg, #3869ec, #14c6bf);
 }
-.reader__switcher summary,
-.reader__top {
-  cursor: pointer;
-  display: flex;
-  align-items: center;
+.reader__tools {
   justify-content: space-between;
-  gap: 10px;
-  list-style: none;
-  font-weight: 700;
+  flex-wrap: wrap;
+  min-height: 48px;
 }
-.reader__switcher summary::-webkit-details-marker {
-  display: none;
-}
-.reader__switcher[open] span {
-  rotate: 180deg;
-}
-.reader__switcher nav {
-  max-height: 38svh;
-  overflow: auto;
-  margin-top: 10px;
-}
-.reader__sections,
-.reader__top {
+.reader__sections {
   border-top: 1px solid var(--line);
   padding-top: 16px;
   margin-top: 16px;
+  overflow-y: auto;
+  max-height: calc(100svh - 262px);
+  scrollbar-width: thin;
 }
 .reader__sections strong {
   display: block;
@@ -592,6 +561,7 @@
 .site-map__faces img {
   margin-left: -8px;
   height: 36px;
+  width: 36px;
 }
 .site-map__faces:hover img {
   transform: translateY(-4px);
@@ -634,12 +604,7 @@
     right: 0;
     z-index: 101;
   }
-  .reader__top {
-    margin: 0;
-    padding: 0;
-    border: none;
-  }
-  .reader__switcher[open] {
+  .reader__tools {
     width: 100%;
   }
   .reader__sections {
@@ -736,17 +701,6 @@
     margin-bottom: 14px;
   }
   .directory-filter {
-    padding-inline: 12px;
-  }
-  .directory-filter input {
-    width: 32vw;
-    min-width: 110px;
-    font-size: 14px;
-  }
-  :lang(en) .directory-filter {
-    width: 100%;
-  }
-  :lang(en) .directory-filter input {
     width: 100%;
   }
   .folio--story .paper {

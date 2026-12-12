@@ -13,28 +13,6 @@ const members = Object.entries(rawMembers).map(([key, value]) => {
   };
 });
 
-const zhSearchTranslations = {
-  button: {
-    buttonText: "搜索",
-    buttonAriaLabel: "搜索",
-  },
-  modal: {
-    displayDetails: "显示详细列表",
-    resetButtonTitle: "重置搜索",
-    backButtonTitle: "关闭搜索",
-    noResultsText: "没有结果",
-    footer: {
-      selectText: "选择",
-      selectKeyAriaLabel: "输入",
-      navigateText: "导航",
-      navigateUpKeyAriaLabel: "上箭头",
-      navigateDownKeyAriaLabel: "下箭头",
-      closeText: "关闭",
-      closeKeyAriaLabel: "Esc",
-    },
-  },
-};
-
 export default defineConfig({
   // title and desc here will be used when the page isn't properly loaded (e.g. lang redirecting)
   title: "SiiWay Team",
@@ -53,25 +31,11 @@ export default defineConfig({
     resolve: { alias: { "@": fileURLToPath(new URL("../", import.meta.url)) } },
     esbuild: { jsx: "automatic" },
     css: { postcss: { plugins: [tailwindcss()] } },
-    ssr: {
-      noExternal: ["naive-ui", "vueuc"],
-    },
   },
 
   themeConfig: {
-    // 左侧侧边栏上方的图标
-    logo: "/favicon.svg",
-    // 搜索功能 https://vitepress.dev/zh/reference/default-theme-search
-    search: {
-      provider: "local",
-      options: {
-        locales: {
-          zh: {
-            translations: zhSearchTranslations,
-          },
-        },
-      },
-    },
+    // Only the static full-text index; the interface is GlassSearch.
+    search: { provider: "local" },
   },
 
   locales: {

@@ -1,6 +1,15 @@
+import { siDiscord, siTelegram, siGithub, siBluesky } from "simple-icons";
+
+export const socialIcons = {
+  discord: siDiscord,
+  telegram: siTelegram,
+  github: siGithub,
+  bluesky: siBluesky,
+};
+
 export interface SocialLink {
   label: string;
-  icon: string | { svg: string };
+  icon: keyof typeof socialIcons | { svg: string };
   link: string;
 }
 
@@ -35,13 +44,21 @@ const data: Record<string, SocialLink[]> = {
       link: "https://wss.moe/wx",
     },
     { label: "Discord", icon: "discord", link: "https://wss.moe/dc" },
-    { label: "Bluesky", icon: "bluesky", link: "https://bsky.app/profile/siiway.org" },
+    {
+      label: "Bluesky",
+      icon: "bluesky",
+      link: "https://bsky.app/profile/siiway.org",
+    },
     { label: "GitHub", icon: "github", link: "https://wss.moe/gh" },
     { label: "Telegram 频道", icon: "telegram", link: "https://wss.moe/tgc" },
   ],
   en: [
     { label: "Discord", icon: "discord", link: "https://wss.moe/dc" },
-    { label: "Bluesky", icon: "bluesky", link: "https://bsky.app/profile/siiway.org" },
+    {
+      label: "Bluesky",
+      icon: "bluesky",
+      link: "https://bsky.app/profile/siiway.org",
+    },
     { label: "GitHub", icon: "github", link: "https://wss.moe/gh" },
     {
       label: "Telegram Channel",

@@ -62,6 +62,16 @@ try {
       if (!mobile) await wave.waitFor({ state: "attached", timeout: 5000 });
       await wave.waitFor({ state: "detached", timeout: 8000 });
     }
+    const language = page.locator(".mast__language button");
+    const other = mobile ? "zh" : "en";
+    await press(language);
+    await page.waitForURL(`**/${other}/`);
+    await page
+      .locator(`html[lang="${other}"] .mast__language button`)
+      .waitFor();
+    await press(language);
+    await page.waitForURL(`**/${lang}/`);
+    await page.locator(`html[lang="${lang}"] .mast__language button`).waitFor();
     await press(sweep);
     await page
       .locator("html[data-clear] .nav-sweep [aria-pressed=true]")
@@ -83,12 +93,28 @@ try {
       mobile ? 6 : 11,
     );
     assert.equal(await page.locator('.channel[href$="/gh"]').count(), 1);
-    assert.equal(await page.locator(".VPSidebar, .VPNavBar").count(), 0);
+    assert.equal(
+      await page
+        .locator(".VPSidebar, .VPNavBar, .VPLocalSearchBox, .DocSearch")
+        .count(),
+      0,
+    );
+    await page
+      .locator(".channel .tile__surface [data-glass-host]")
+      .first()
+      .waitFor();
+    const menuButton = page.locator(
+      mobile ? ".mast__menu button" : ".mast__social button",
+    );
+    await menuButton.click();
+    await page.getByRole("menuitem", { name: "GitHub" }).waitFor();
+    await page.keyboard.press("Escape");
+    await page.getByRole("menu").waitFor({ state: "hidden" });
     if (mobile) {
-      await page.locator(".mast__menu").click();
-      await page.locator('.mast__drawer a[href="/en/dev/"]').click();
+      await menuButton.click();
+      await page.getByRole("menuitem", { name: "Dev", exact: true }).click();
     } else {
-      await page.locator('.mast__links a[href="/zh/dev/"]').click();
+      await page.getByRole("radio", { name: "开发" }).click();
     }
     await page.locator('.paper li a[href$="/ts-style"]').click();
     await page.waitForURL(`**/${lang}/dev/ts-style`);
@@ -97,14 +123,33 @@ try {
     await page.waitForFunction(() => window.scrollY > 0 && location.hash);
     await page.locator(".reader__top").click();
     await page.waitForFunction(() => window.scrollY < 2);
-    await page.locator(".reader__switcher summary").click();
-    await page.locator('.reader__switcher a[href$="/git"]').click();
+    await page.locator(".reader__switcher").click();
+    await page.getByRole("menuitem", { name: /Git / }).click();
     await page.waitForURL(`**/${lang}/dev/git`);
+    await page
+      .getByRole("heading", { level: 1, name: /^Git / })
+      .first()
+      .waitFor();
     await page.keyboard.press("Control+k");
-    await page.locator(".search-input").fill("TypeScript");
-    await page.locator(".VPLocalSearchBox .result").first().waitFor();
+    const finder = page.locator(".finder input");
+    await finder.fill("TypeScript");
+    const results = page.locator(".finder").getByRole("option");
+    await results
+      .filter({
+        hasText: mobile ? "TypeScript Coding Standards" : "TypeScript 编码规范",
+      })
+      .first()
+      .waitFor();
     await page.keyboard.press("Escape");
-    await page.locator(".VPLocalSearchBox").waitFor({ state: "detached" });
+    await finder.waitFor({ state: "detached" });
+    await page.locator(".mast__search button").click();
+    await finder.fill("TypeScript");
+    await results.first().click();
+    await page.waitForURL(`**/${lang}/dev/ts-style`);
+    if (!mobile) {
+      await page.getByRole("radio", { name: "开发", checked: true }).click();
+      await page.waitForURL("**/zh/dev/");
+    }
     await page.goto(`/${lang}/members/`);
     const filter = page.locator(".directory-filter input");
     await page.locator(".nav-sweep button").waitFor();

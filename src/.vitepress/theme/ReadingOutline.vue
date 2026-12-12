@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GlassMount from "./GlassMount.vue";
 import { useData } from "vitepress";
 import { computed, ref, watch } from "vue";
 import {
@@ -19,7 +20,7 @@ const active = ref("");
 const progress = ref(0);
 const items = ref<{ id: string; text: string; offset: number }[]>([]);
 const outline = computed(() => theme.value.outline?.label ?? "On this page");
-const drawer = ref<HTMLDetailsElement>();
+
 function track() {
   active.value =
     items.value.filter((item) => item.offset <= y.value + 136).at(-1)?.id ?? "";
@@ -48,9 +49,6 @@ function measure() {
 useResizeObserver(() => props.article, measure);
 useEventListener("resize", measure);
 watch(y, track);
-function close() {
-  if (drawer.value) drawer.value.open = false;
-}
 </script>
 
 <template>
@@ -58,24 +56,16 @@ function close() {
     <div class="reader__progress" aria-hidden="true">
       <div :style="{ transform: 'scaleX(' + progress + ')' }" />
     </div>
-    <details
-      v-if="links.length"
-      ref="drawer"
-      class="reader__switcher"
-      @keydown.esc="close"
-    >
-      <summary>{{ label }}<span class="vpi-chevron-down" /></summary>
-      <nav>
-        <a
-          v-for="item in links"
-          :key="item.link"
-          :href="item.link"
-          :aria-current="item.link === current ? 'page' : undefined"
-          @click="close"
-          >{{ item.text }}</a
-        >
-      </nav>
-    </details>
+    <GlassMount
+      part="reader"
+      class="reader__tools"
+      :reading="{
+        label,
+        links,
+        current,
+        top: theme.returnToTopLabel ?? 'Back to top',
+      }"
+    />
     <nav v-if="items.length" class="reader__sections" :aria-label="outline">
       <strong>{{ outline }}</strong>
       <a
@@ -86,8 +76,5 @@ function close() {
         >{{ item.text }}</a
       >
     </nav>
-    <a class="reader__top" href="#VPContent"
-      >{{ theme.returnToTopLabel ?? "Back to top" }}<span class="vpi-arrow-up"
-    /></a>
   </aside>
 </template>

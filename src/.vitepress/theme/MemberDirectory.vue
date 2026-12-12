@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GlassMount from "./GlassMount.vue";
 import { useData } from "vitepress";
 import { computed, ref } from "vue";
 import { data as people } from "../data/portraits.data";
@@ -16,15 +17,11 @@ const members = computed(() => {
 <template>
   <div class="directory-bar">
     <h2>{{ zh ? "成员列表" : "Team directory" }}</h2>
-    <label class="directory-filter">
-      <span class="vpi-search" />
-      <input
-        type="search"
-        v-model="query"
-        :aria-label="zh ? '搜索成员' : 'Search members'"
-        :placeholder="zh ? '搜索成员或座右铭' : 'Search names or mottos'"
-      />
-    </label>
+    <GlassMount
+      part="filter"
+      class="directory-filter"
+      @query="query = $event"
+    />
   </div>
   <div class="members-grid">
     <a
@@ -34,11 +31,11 @@ const members = computed(() => {
       class="member-card tile"
       :class="{ sub: member.sub }"
     >
+      <GlassMount part="tile" class="tile__surface" />
       <img :src="member.avatar" alt="" width="62" height="62" loading="lazy" />
       <div>
-        <strong>{{ member.name }}</strong><span>{{
-          member.motto || "暂无座右铭"
-        }}</span>
+        <strong>{{ member.name }}</strong
+        ><span>{{ member.motto || "暂无座右铭" }}</span>
       </div>
       <span class="vpi-arrow-right" aria-hidden="true" />
     </a>
